@@ -1,0 +1,734 @@
+[
+  {
+    "id": "development-shuffle-00",
+    "type": "shuffle",
+    "split": "development",
+    "quick": false,
+    "resolution": 16,
+    "frames": 8,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 0,
+      "seed": 15000,
+      "pattern": "stripes",
+      "dy": 1,
+      "dx": 0,
+      "step": 1,
+      "direction": 1,
+      "rotation_period": 1,
+      "patch_side": 8,
+      "patch_origin": [
+        4,
+        5
+      ],
+      "shuffle_block": 8
+    }
+  },
+  {
+    "id": "development-shuffle-01",
+    "type": "shuffle",
+    "split": "development",
+    "quick": true,
+    "resolution": 32,
+    "frames": 1,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 1,
+      "seed": 15001,
+      "pattern": "speckle",
+      "dy": 0,
+      "dx": 1,
+      "step": 1,
+      "direction": -1,
+      "rotation_period": 2,
+      "patch_side": 10,
+      "patch_origin": [
+        6,
+        8
+      ],
+      "shuffle_block": 0
+    }
+  },
+  {
+    "id": "development-shuffle-02",
+    "type": "shuffle",
+    "split": "development",
+    "quick": false,
+    "resolution": 64,
+    "frames": 8,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 2,
+      "seed": 15002,
+      "pattern": "blocks",
+      "dy": -1,
+      "dx": 1,
+      "step": 2,
+      "direction": 1,
+      "rotation_period": 3,
+      "patch_side": 16,
+      "patch_origin": [
+        10,
+        12
+      ],
+      "shuffle_block": 16
+    }
+  },
+  {
+    "id": "development-shuffle-03",
+    "type": "shuffle",
+    "split": "development",
+    "quick": false,
+    "resolution": 16,
+    "frames": 16,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 3,
+      "seed": 15003,
+      "pattern": "ramp",
+      "dy": 1,
+      "dx": -1,
+      "step": 2,
+      "direction": -1,
+      "rotation_period": 1,
+      "patch_side": 8,
+      "patch_origin": [
+        4,
+        2
+      ],
+      "shuffle_block": 8
+    }
+  },
+  {
+    "id": "development-translation-00",
+    "type": "translation",
+    "split": "development",
+    "quick": true,
+    "resolution": 16,
+    "frames": 8,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 0,
+      "seed": 15100,
+      "pattern": "stripes",
+      "dy": 1,
+      "dx": 0,
+      "step": 1,
+      "direction": 1,
+      "rotation_period": 1,
+      "patch_side": 8,
+      "patch_origin": [
+        4,
+        5
+      ],
+      "shuffle_block": 8
+    }
+  },
+  {
+    "id": "development-translation-01",
+    "type": "translation",
+    "split": "development",
+    "quick": false,
+    "resolution": 32,
+    "frames": 1,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 1,
+      "seed": 15101,
+      "pattern": "speckle",
+      "dy": 0,
+      "dx": 1,
+      "step": 1,
+      "direction": -1,
+      "rotation_period": 2,
+      "patch_side": 10,
+      "patch_origin": [
+        6,
+        8
+      ],
+      "shuffle_block": 0
+    }
+  },
+  {
+    "id": "development-translation-02",
+    "type": "translation",
+    "split": "development",
+    "quick": false,
+    "resolution": 64,
+    "frames": 8,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 2,
+      "seed": 15102,
+      "pattern": "blocks",
+      "dy": -1,
+      "dx": 1,
+      "step": 2,
+      "direction": 1,
+      "rotation_period": 3,
+      "patch_side": 16,
+      "patch_origin": [
+        10,
+        12
+      ],
+      "shuffle_block": 16
+    }
+  },
+  {
+    "id": "development-translation-03",
+    "type": "translation",
+    "split": "development",
+    "quick": false,
+    "resolution": 16,
+    "frames": 16,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 3,
+      "seed": 15103,
+      "pattern": "ramp",
+      "dy": 1,
+      "dx": -1,
+      "step": 2,
+      "direction": -1,
+      "rotation_period": 1,
+      "patch_side": 8,
+      "patch_origin": [
+        4,
+        2
+      ],
+      "shuffle_block": 8
+    }
+  },
+  {
+    "id": "development-rotation-00",
+    "type": "rotation",
+    "split": "development",
+    "quick": false,
+    "resolution": 16,
+    "frames": 8,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 0,
+      "seed": 15200,
+      "pattern": "stripes",
+      "dy": 1,
+      "dx": 0,
+      "step": 1,
+      "direction": 1,
+      "rotation_period": 1,
+      "patch_side": 8,
+      "patch_origin": [
+        4,
+        5
+      ],
+      "shuffle_block": 8
+    }
+  },
+  {
+    "id": "development-rotation-01",
+    "type": "rotation",
+    "split": "development",
+    "quick": true,
+    "resolution": 32,
+    "frames": 1,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 1,
+      "seed": 15201,
+      "pattern": "speckle",
+      "dy": 0,
+      "dx": 1,
+      "step": 1,
+      "direction": -1,
+      "rotation_period": 2,
+      "patch_side": 10,
+      "patch_origin": [
+        6,
+        8
+      ],
+      "shuffle_block": 0
+    }
+  },
+  {
+    "id": "development-rotation-02",
+    "type": "rotation",
+    "split": "development",
+    "quick": false,
+    "resolution": 64,
+    "frames": 8,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 2,
+      "seed": 15202,
+      "pattern": "blocks",
+      "dy": -1,
+      "dx": 1,
+      "step": 2,
+      "direction": 1,
+      "rotation_period": 3,
+      "patch_side": 16,
+      "patch_origin": [
+        10,
+        12
+      ],
+      "shuffle_block": 16
+    }
+  },
+  {
+    "id": "development-rotation-03",
+    "type": "rotation",
+    "split": "development",
+    "quick": false,
+    "resolution": 16,
+    "frames": 16,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 3,
+      "seed": 15203,
+      "pattern": "ramp",
+      "dy": 1,
+      "dx": -1,
+      "step": 2,
+      "direction": -1,
+      "rotation_period": 1,
+      "patch_side": 8,
+      "patch_origin": [
+        4,
+        2
+      ],
+      "shuffle_block": 8
+    }
+  },
+  {
+    "id": "development-local-warp-00",
+    "type": "local-warp",
+    "split": "development",
+    "quick": true,
+    "resolution": 16,
+    "frames": 8,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 0,
+      "seed": 15300,
+      "pattern": "stripes",
+      "dy": 1,
+      "dx": 0,
+      "step": 1,
+      "direction": 1,
+      "rotation_period": 1,
+      "patch_side": 8,
+      "patch_origin": [
+        4,
+        5
+      ],
+      "shuffle_block": 8
+    }
+  },
+  {
+    "id": "development-local-warp-01",
+    "type": "local-warp",
+    "split": "development",
+    "quick": false,
+    "resolution": 32,
+    "frames": 1,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 1,
+      "seed": 15301,
+      "pattern": "speckle",
+      "dy": 0,
+      "dx": 1,
+      "step": 1,
+      "direction": -1,
+      "rotation_period": 2,
+      "patch_side": 10,
+      "patch_origin": [
+        6,
+        8
+      ],
+      "shuffle_block": 0
+    }
+  },
+  {
+    "id": "development-local-warp-02",
+    "type": "local-warp",
+    "split": "development",
+    "quick": false,
+    "resolution": 64,
+    "frames": 8,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 2,
+      "seed": 15302,
+      "pattern": "blocks",
+      "dy": -1,
+      "dx": 1,
+      "step": 2,
+      "direction": 1,
+      "rotation_period": 3,
+      "patch_side": 16,
+      "patch_origin": [
+        10,
+        12
+      ],
+      "shuffle_block": 16
+    }
+  },
+  {
+    "id": "development-local-warp-03",
+    "type": "local-warp",
+    "split": "development",
+    "quick": false,
+    "resolution": 16,
+    "frames": 16,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 3,
+      "seed": 15303,
+      "pattern": "ramp",
+      "dy": 1,
+      "dx": -1,
+      "step": 2,
+      "direction": -1,
+      "rotation_period": 1,
+      "patch_side": 8,
+      "patch_origin": [
+        4,
+        2
+      ],
+      "shuffle_block": 8
+    }
+  },
+  {
+    "id": "development-compound-00",
+    "type": "compound",
+    "split": "development",
+    "quick": false,
+    "resolution": 16,
+    "frames": 8,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 0,
+      "seed": 15400,
+      "pattern": "stripes",
+      "dy": 1,
+      "dx": 0,
+      "step": 1,
+      "direction": 1,
+      "rotation_period": 1,
+      "patch_side": 8,
+      "patch_origin": [
+        4,
+        5
+      ],
+      "shuffle_block": 8
+    }
+  },
+  {
+    "id": "development-compound-01",
+    "type": "compound",
+    "split": "development",
+    "quick": true,
+    "resolution": 32,
+    "frames": 1,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 1,
+      "seed": 15401,
+      "pattern": "speckle",
+      "dy": 0,
+      "dx": 1,
+      "step": 1,
+      "direction": -1,
+      "rotation_period": 2,
+      "patch_side": 10,
+      "patch_origin": [
+        6,
+        8
+      ],
+      "shuffle_block": 0
+    }
+  },
+  {
+    "id": "development-compound-02",
+    "type": "compound",
+    "split": "development",
+    "quick": false,
+    "resolution": 64,
+    "frames": 8,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 2,
+      "seed": 15402,
+      "pattern": "blocks",
+      "dy": -1,
+      "dx": 1,
+      "step": 2,
+      "direction": 1,
+      "rotation_period": 3,
+      "patch_side": 16,
+      "patch_origin": [
+        10,
+        12
+      ],
+      "shuffle_block": 16
+    }
+  },
+  {
+    "id": "development-compound-03",
+    "type": "compound",
+    "split": "development",
+    "quick": false,
+    "resolution": 16,
+    "frames": 16,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 3,
+      "seed": 15403,
+      "pattern": "ramp",
+      "dy": 1,
+      "dx": -1,
+      "step": 2,
+      "direction": -1,
+      "rotation_period": 1,
+      "patch_side": 8,
+      "patch_origin": [
+        4,
+        2
+      ],
+      "shuffle_block": 8
+    }
+  },
+  {
+    "id": "development-color-mismatch-00",
+    "type": "color-mismatch",
+    "split": "development",
+    "quick": true,
+    "resolution": 16,
+    "frames": 8,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 0,
+      "seed": 15500,
+      "pattern": "stripes",
+      "dy": 1,
+      "dx": 0,
+      "step": 1,
+      "direction": 1,
+      "rotation_period": 1,
+      "patch_side": 8,
+      "patch_origin": [
+        4,
+        5
+      ],
+      "shuffle_block": 8
+    }
+  },
+  {
+    "id": "development-color-mismatch-01",
+    "type": "color-mismatch",
+    "split": "development",
+    "quick": false,
+    "resolution": 32,
+    "frames": 1,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 1,
+      "seed": 15501,
+      "pattern": "speckle",
+      "dy": 0,
+      "dx": 1,
+      "step": 1,
+      "direction": -1,
+      "rotation_period": 2,
+      "patch_side": 10,
+      "patch_origin": [
+        6,
+        8
+      ],
+      "shuffle_block": 0
+    }
+  },
+  {
+    "id": "development-color-mismatch-02",
+    "type": "color-mismatch",
+    "split": "development",
+    "quick": false,
+    "resolution": 64,
+    "frames": 8,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 2,
+      "seed": 15502,
+      "pattern": "blocks",
+      "dy": -1,
+      "dx": 1,
+      "step": 2,
+      "direction": 1,
+      "rotation_period": 3,
+      "patch_side": 16,
+      "patch_origin": [
+        10,
+        12
+      ],
+      "shuffle_block": 16
+    }
+  },
+  {
+    "id": "development-color-mismatch-03",
+    "type": "color-mismatch",
+    "split": "development",
+    "quick": false,
+    "resolution": 16,
+    "frames": 16,
+    "source": "procedural-v1",
+    "parameters": {
+      "variant": 3,
+      "seed": 15503,
+      "pattern": "ramp",
+      "dy": 1,
+      "dx": -1,
+      "step": 2,
+      "direction": -1,
+      "rotation_period": 1,
+      "patch_side": 8,
+      "patch_origin": [
+        4,
+        2
+      ],
+      "shuffle_block": 8
+    }
+  },
+  {
+    "id": "development-real-static-00",
+    "type": "real-static",
+    "split": "development",
+    "quick": false,
+    "resolution": 16,
+    "frames": 1,
+    "source": null,
+    "parameters": {},
+    "state": "awaiting-authorized-assets"
+  },
+  {
+    "id": "development-real-static-01",
+    "type": "real-static",
+    "split": "development",
+    "quick": false,
+    "resolution": 32,
+    "frames": 1,
+    "source": null,
+    "parameters": {},
+    "state": "awaiting-authorized-assets"
+  },
+  {
+    "id": "development-real-static-02",
+    "type": "real-static",
+    "split": "development",
+    "quick": false,
+    "resolution": 64,
+    "frames": 1,
+    "source": null,
+    "parameters": {},
+    "state": "awaiting-authorized-assets"
+  },
+  {
+    "id": "development-real-static-03",
+    "type": "real-static",
+    "split": "development",
+    "quick": false,
+    "resolution": 16,
+    "frames": 1,
+    "source": null,
+    "parameters": {},
+    "state": "awaiting-authorized-assets"
+  },
+  {
+    "id": "development-real-static-04",
+    "type": "real-static",
+    "split": "development",
+    "quick": false,
+    "resolution": 32,
+    "frames": 1,
+    "source": null,
+    "parameters": {},
+    "state": "awaiting-authorized-assets"
+  },
+  {
+    "id": "development-real-static-05",
+    "type": "real-static",
+    "split": "development",
+    "quick": false,
+    "resolution": 64,
+    "frames": 1,
+    "source": null,
+    "parameters": {},
+    "state": "awaiting-authorized-assets"
+  },
+  {
+    "id": "development-real-dynamic-00",
+    "type": "real-dynamic",
+    "split": "development",
+    "quick": false,
+    "resolution": 16,
+    "frames": 8,
+    "source": null,
+    "parameters": {},
+    "state": "awaiting-authorized-assets"
+  },
+  {
+    "id": "development-real-dynamic-01",
+    "type": "real-dynamic",
+    "split": "development",
+    "quick": false,
+    "resolution": 32,
+    "frames": 8,
+    "source": null,
+    "parameters": {},
+    "state": "awaiting-authorized-assets"
+  },
+  {
+    "id": "development-real-dynamic-02",
+    "type": "real-dynamic",
+    "split": "development",
+    "quick": false,
+    "resolution": 64,
+    "frames": 8,
+    "source": null,
+    "parameters": {},
+    "state": "awaiting-authorized-assets"
+  },
+  {
+    "id": "development-real-dynamic-03",
+    "type": "real-dynamic",
+    "split": "development",
+    "quick": false,
+    "resolution": 16,
+    "frames": 16,
+    "source": null,
+    "parameters": {},
+    "state": "awaiting-authorized-assets"
+  },
+  {
+    "id": "development-real-dynamic-04",
+    "type": "real-dynamic",
+    "split": "development",
+    "quick": false,
+    "resolution": 32,
+    "frames": 16,
+    "source": null,
+    "parameters": {},
+    "state": "awaiting-authorized-assets"
+  },
+  {
+    "id": "development-real-dynamic-05",
+    "type": "real-dynamic",
+    "split": "development",
+    "quick": false,
+    "resolution": 64,
+    "frames": 16,
+    "source": null,
+    "parameters": {},
+    "state": "awaiting-authorized-assets"
+  }
+]
