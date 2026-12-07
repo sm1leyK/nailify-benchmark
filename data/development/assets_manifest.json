@@ -1,0 +1,74 @@
+{
+  "development-real-static-00": {
+    "source": "media/sunflower.jpg",
+    "target": "media/coffee.jpg",
+    "provenance": "https://commons.wikimedia.org/wiki/File:Sunflower_Public_Domain.jpg / https://commons.wikimedia.org/wiki/File:Coffee_cup_seen_from_above.jpg",
+    "license": "CC0 1.0 / CC0 1.0"
+  },
+  "development-real-static-01": {
+    "source": "media/cat.jpg",
+    "target": "media/butterfly.jpg",
+    "provenance": "https://commons.wikimedia.org/wiki/File:Cat_sunbathing.jpg / https://commons.wikimedia.org/wiki/File:Picture_of_butterfly.jpg",
+    "license": "CC0 1.0 / CC0 1.0"
+  },
+  "development-real-static-02": {
+    "source": "media/street.jpg",
+    "target": "media/coffee.jpg",
+    "provenance": "https://commons.wikimedia.org/wiki/File:Street_city.jpg / https://commons.wikimedia.org/wiki/File:Coffee_cup_seen_from_above.jpg",
+    "license": "CC0 1.0 / CC0 1.0"
+  },
+  "development-real-static-03": {
+    "source": "media/ocean.jpg",
+    "target": "media/cat.jpg",
+    "provenance": "https://commons.wikimedia.org/wiki/File:Waves_in_sea.jpg / https://commons.wikimedia.org/wiki/File:Cat_sunbathing.jpg",
+    "license": "CC0 1.0 / CC0 1.0"
+  },
+  "development-real-static-04": {
+    "source": "media/cat.jpg",
+    "target": "media/coffee.jpg",
+    "provenance": "https://commons.wikimedia.org/wiki/File:Cat_sunbathing.jpg / https://commons.wikimedia.org/wiki/File:Coffee_cup_seen_from_above.jpg",
+    "license": "CC0 1.0 / CC0 1.0"
+  },
+  "development-real-static-05": {
+    "source": "media/street.jpg",
+    "target": "media/sunflower.jpg",
+    "provenance": "https://commons.wikimedia.org/wiki/File:Street_city.jpg / https://commons.wikimedia.org/wiki/File:Sunflower_Public_Domain.jpg",
+    "license": "CC0 1.0 / CC0 1.0"
+  },
+  "development-real-dynamic-00": {
+    "source": "media/ocean.jpg",
+    "target": "media/ball.gif",
+    "provenance": "https://commons.wikimedia.org/wiki/File:Waves_in_sea.jpg / https://commons.wikimedia.org/wiki/File:Animation_Maya_and_Arnold.gif",
+    "license": "CC0 1.0 / CC0 1.0"
+  },
+  "development-real-dynamic-01": {
+    "source": "media/ocean.jpg",
+    "target": "media/katrina.gif",
+    "provenance": "https://commons.wikimedia.org/wiki/File:Waves_in_sea.jpg / https://svs.gsfc.nasa.gov/3251/",
+    "license": "CC0 1.0 / NASA 媒体使用指南（教育用途；署名）"
+  },
+  "development-real-dynamic-02": {
+    "source": "media/cat.jpg",
+    "target": "media/ball.gif",
+    "provenance": "https://commons.wikimedia.org/wiki/File:Cat_sunbathing.jpg / https://commons.wikimedia.org/wiki/File:Animation_Maya_and_Arnold.gif",
+    "license": "CC0 1.0 / CC0 1.0"
+  },
+  "development-real-dynamic-03": {
+    "source": "media/sunflower.jpg",
+    "target": "media/ball.gif",
+    "provenance": "https://commons.wikimedia.org/wiki/File:Sunflower_Public_Domain.jpg / https://commons.wikimedia.org/wiki/File:Animation_Maya_and_Arnold.gif",
+    "license": "CC0 1.0 / CC0 1.0"
+  },
+  "development-real-dynamic-04": {
+    "source": "media/street.jpg",
+    "target": "media/ball.gif",
+    "provenance": "https://commons.wikimedia.org/wiki/File:Street_city.jpg / https://commons.wikimedia.org/wiki/File:Animation_Maya_and_Arnold.gif",
+    "license": "CC0 1.0 / CC0 1.0"
+  },
+  "development-real-dynamic-05": {
+    "source": "media/street.jpg",
+    "target": "media/katrina.gif",
+    "provenance": "https://commons.wikimedia.org/wiki/File:Street_city.jpg / https://svs.gsfc.nasa.gov/3251/",
+    "license": "CC0 1.0 / NASA 媒体使用指南（教育用途；署名）"
+  }
+}

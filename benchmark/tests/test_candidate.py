@@ -28,7 +28,8 @@ class CandidateTests(unittest.TestCase):
         materialized = 0
         for row in manifest:
             if row["type"] in REAL:
-                self.assertIsNone(row["source"])
+                self.assertEqual(row["state"], "bundled")
+                self.assertTrue(Path(row["source"]).is_file())
                 continue
             source, targets, assignments = synthetic_case(row)
             again = synthetic_case(row)

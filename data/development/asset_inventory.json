@@ -1,0 +1,234 @@
+{
+  "sunflower": {
+    "id": "sunflower",
+    "path": "media/sunflower.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sunflower_Public_Domain.jpg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Sunflower_Public_Domain.jpg",
+    "author": "Don McCulley",
+    "license": "CC0 1.0",
+    "license_page": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "redistribution_allowed": true,
+    "original": {
+      "format": "JPEG",
+      "size": [
+        5040,
+        4000
+      ],
+      "frames": 1,
+      "sha256": "3e2f7dcc69e6fd59ecc83ecb146f06a8adc7221df9a4d24ce6fc388efd921413"
+    },
+    "processed": {
+      "format": "JPEG",
+      "size": [
+        512,
+        406
+      ],
+      "frames": 1,
+      "sha256": "5e655f07e0d1a940598dcee2aae97edde44b516a98d8065427f807112e25e9b6"
+    },
+    "operation": "取第 0 帧，校正 EXIF 方向、转 RGB，以最长边不超过 512 等比例 Lanczos 缩小，输出无 EXIF 的 JPEG（quality 92）"
+  },
+  "ocean": {
+    "id": "ocean",
+    "path": "media/ocean.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Waves_in_sea.jpg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Waves_in_sea.jpg",
+    "author": "Saral Shots",
+    "license": "CC0 1.0",
+    "license_page": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "redistribution_allowed": true,
+    "original": {
+      "format": "MPO",
+      "size": [
+        1440,
+        1080
+      ],
+      "frames": 2,
+      "sha256": "05ec509cb01dc55f37978ba7128b04ab6e54abdccf36d82828901efe46a4979d"
+    },
+    "processed": {
+      "format": "JPEG",
+      "size": [
+        512,
+        384
+      ],
+      "frames": 1,
+      "sha256": "8599b4ab31b21ddc642e23a9b990a4523be531fbc833b88281c5ee576090d429"
+    },
+    "operation": "取第 0 帧，校正 EXIF 方向、转 RGB，以最长边不超过 512 等比例 Lanczos 缩小，输出无 EXIF 的 JPEG（quality 92）"
+  },
+  "cat": {
+    "id": "cat",
+    "path": "media/cat.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Cat_sunbathing.jpg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Cat_sunbathing.jpg",
+    "author": "Whisper788",
+    "license": "CC0 1.0",
+    "license_page": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "redistribution_allowed": true,
+    "original": {
+      "format": "JPEG",
+      "size": [
+        3472,
+        3472
+      ],
+      "frames": 1,
+      "sha256": "755a3e00055809384dae61a76cb2254c1c1d22edafbfef80d9f6ef17f87de671"
+    },
+    "processed": {
+      "format": "JPEG",
+      "size": [
+        512,
+        512
+      ],
+      "frames": 1,
+      "sha256": "503a7668e5a5c0a634640118258d85dd2113ca7c98b4d474f4e8ed19d46359db"
+    },
+    "operation": "取第 0 帧，校正 EXIF 方向、转 RGB，以最长边不超过 512 等比例 Lanczos 缩小，输出无 EXIF 的 JPEG（quality 92）"
+  },
+  "street": {
+    "id": "street",
+    "path": "media/street.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Street_city.jpg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Street_city.jpg",
+    "author": "Omina006",
+    "license": "CC0 1.0",
+    "license_page": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "redistribution_allowed": true,
+    "original": {
+      "format": "JPEG",
+      "size": [
+        960,
+        1280
+      ],
+      "frames": 1,
+      "sha256": "33e32880c36d3cd589bb620498ced8bf77d5796d32141a297624039d37355707"
+    },
+    "processed": {
+      "format": "JPEG",
+      "size": [
+        384,
+        512
+      ],
+      "frames": 1,
+      "sha256": "18ec8bd6616786f10f3d111f5fbf2c0d8e7bfef831888bd2ebce636d6d5808a2"
+    },
+    "operation": "取第 0 帧，校正 EXIF 方向、转 RGB，以最长边不超过 512 等比例 Lanczos 缩小，输出无 EXIF 的 JPEG（quality 92）"
+  },
+  "coffee": {
+    "id": "coffee",
+    "path": "media/coffee.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Coffee_cup_seen_from_above.jpg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Coffee_cup_seen_from_above.jpg",
+    "author": "www.Pixel.la Free Stock Photos",
+    "license": "CC0 1.0",
+    "license_page": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "redistribution_allowed": true,
+    "original": {
+      "format": "JPEG",
+      "size": [
+        5422,
+        3050
+      ],
+      "frames": 1,
+      "sha256": "351eb4ccac402eb1f683c741248b80f1efa195c85a247bd9abcdd15fb93ac681"
+    },
+    "processed": {
+      "format": "JPEG",
+      "size": [
+        512,
+        288
+      ],
+      "frames": 1,
+      "sha256": "0315ba11ca133de039626ed1491984de0f2b414a565c2660a25223ec457c8544"
+    },
+    "operation": "取第 0 帧，校正 EXIF 方向、转 RGB，以最长边不超过 512 等比例 Lanczos 缩小，输出无 EXIF 的 JPEG（quality 92）"
+  },
+  "butterfly": {
+    "id": "butterfly",
+    "path": "media/butterfly.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Picture_of_butterfly.jpg",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Picture_of_butterfly.jpg",
+    "author": "Umar2z",
+    "license": "CC0 1.0",
+    "license_page": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "redistribution_allowed": true,
+    "original": {
+      "format": "JPEG",
+      "size": [
+        1920,
+        2560
+      ],
+      "frames": 1,
+      "sha256": "850224b290cb6541a5bfd34f94de8d67fcb680a70df42bbbd27ae30955c16939"
+    },
+    "processed": {
+      "format": "JPEG",
+      "size": [
+        384,
+        512
+      ],
+      "frames": 1,
+      "sha256": "6cde963675704aee624b358a9152f096e82f63e17dd2fbc311ee9572add9af5f"
+    },
+    "operation": "取第 0 帧，校正 EXIF 方向、转 RGB，以最长边不超过 512 等比例 Lanczos 缩小，输出无 EXIF 的 JPEG（quality 92）"
+  },
+  "ball": {
+    "id": "ball",
+    "path": "media/ball.gif",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Animation_Maya_and_Arnold.gif",
+    "download_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Animation_Maya_and_Arnold.gif",
+    "author": "Artistosteles",
+    "license": "CC0 1.0",
+    "license_page": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "redistribution_allowed": true,
+    "original": {
+      "format": "GIF",
+      "size": [
+        719,
+        540
+      ],
+      "frames": 27,
+      "sha256": "844de9c6dd28772474421d527fcd62b7f99b240c85206903963bd4ced6420a0c"
+    },
+    "processed": {
+      "format": "GIF",
+      "size": [
+        384,
+        288
+      ],
+      "frames": 27,
+      "sha256": "0a045cac37110074180f7623c0db7d00b94e8a35a45ee35ceb07e0e58fd1694a"
+    },
+    "operation": "Pillow 逐帧解码，保留帧顺序、帧间隔和循环，按最长边 384 等比例 Lanczos 缩小，重新量化为 GIF"
+  },
+  "katrina": {
+    "id": "katrina",
+    "path": "media/katrina.gif",
+    "source_page": "https://svs.gsfc.nasa.gov/3251/",
+    "download_url": "https://svs.gsfc.nasa.gov/vis/a000000/a003200/a003251/a003251_katrina_goes_NTSC.mp4",
+    "author": "NASA/Goddard Space Flight Center Scientific Visualization Studio；Greg Shirah；NOAA/GOES-12；Blue Marble: Reto Stockli (NASA/GSFC)",
+    "license": "NASA 媒体使用指南（教育用途；署名）",
+    "license_page": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "redistribution_allowed": true,
+    "original": {
+      "format": "MP4/h264",
+      "size": [
+        640,
+        480
+      ],
+      "frames": 384,
+      "sha256": "d5559664d7a5b109e7c90411374fd6d4ac4778c282b97882c3086a2f9359e7d4"
+    },
+    "processed": {
+      "format": "GIF",
+      "size": [
+        360,
+        270
+      ],
+      "frames": 40,
+      "sha256": "e323fe3eaa145099bcb9e418dbec9fb92a1d20a9177bcaeca25a64bd8b733a5d"
+    },
+    "operation": "FFmpeg 8.1.2，截取 1–11 秒，去音频，每秒 4 帧，按宽 360 等比例 Lanczos 缩小，palettegen/paletteuse 转 GIF"
+  }
+}

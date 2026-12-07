@@ -1,4 +1,4 @@
-# Nailify Benchmark v1.0-dev
+# Nailify Benchmark v1.1-dev
 
 深圳大学最优化方法课程小组项目。给定一张源图，我们只移动预处理后的像素，让结果尽量接近目标。静态任务拟合一张图，动态任务用同一批像素连续拟合多个目标帧，并考察跨帧运动。每个源像素在每一帧中必须恰好出现一次，颜色保持原样。
 
@@ -11,18 +11,19 @@
 ```sh
 git clone https://github.com/sm1leyK/nailify-benchmark.git
 cd nailify-benchmark
-git switch --detach v1.0-dev
+git switch --detach v1.1-dev
 python3 -m venv .venv --prompt nailify
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 
 python -m benchmark --suite quick --algorithm stationary --output-dir results/quick
-python -m benchmark --suite development --algorithm stationary --output-dir results/development
+python -m benchmark --suite development --algorithm stationary \
+  --assets-manifest data/development/assets_manifest.json --output-dir results/development
 ```
 
-实际验证环境为 Apple M4、macOS 26.0.1 arm64、Python 3.14.0、NumPy 2.5.4、SciPy 1.18.1、Pillow 12.3.0、psutil 7.2.2。依赖从本机缓存装入独立虚拟环境。Linux 运行方式相同，本次实测平台为 macOS。
+v1.1-dev 实测环境为 Apple M4、macOS 26.0.1 arm64、Python 3.14.0、NumPy 2.5.5、SciPy 1.18.1、Pillow 13.0.0、psutil 7.2.2。Linux 运行方式相同，本次实测平台为 macOS。
 
-Quick 的 6 项均为可运行的合成实例，属于 Development。Development 有 24 个可运行的合成实例和 12 个缺素材的真实条目。批量运行会将后者记为 `missing_assets`。评测负责人须在正式评测前生成未公开的独立测试实例，因为之前的候选参数已出现在个人仓库的公开历史中。正式测试集和压力测试集由评测负责人另行管理。
+Quick 的 6 项均为可运行的合成实例，属于 Development。Development 有 24 个合成实例和 12 个真实素材实例，其中静态、动态各 6 个。素材随仓库分发，运行带有 `--assets-manifest` 的开发命令即可使用。评测负责人须在正式评测前生成未公开的独立测试实例，因为之前的候选参数已出现在个人仓库的公开历史中。正式测试集和压力测试集由评测负责人另行管理。
 
 ## 跑参考算法或接入自己的算法
 
@@ -42,6 +43,17 @@ python -m benchmark --case development-translation-00 --algorithm solution:solve
 
 [solution.py](solution.py) 是可运行的最小示例。复制为 `my_method.py`，替换 `solve(source, targets, config)` 的实现，然后用 `--algorithm my_method:solve` 运行。数组是预处理后的 uint8 RGB，源图形状为 `(H,W,3)`，目标为 `(T,H,W,3)`。返回 `(T,H*W)` 的整数排列，`assignments[t,j] = i` 表示第 t 帧位置 j 使用源像素 i。Python 包装器也可调用其他语言实现。随机算法可用 `--repeats 3 --seed 12345` 独立跑三次。每次评测选择新的结果目录。
 
+## 随仓库提供的真实开发实例
+
+```sh
+python -m benchmark --case development-real-static-01 --algorithm sequential-exact \
+  --assets-manifest data/development/assets_manifest.json --output-dir results/real-static --render
+python -m benchmark --case development-real-dynamic-03 --algorithm sequential-exact \
+  --assets-manifest data/development/assets_manifest.json --output-dir results/real-dynamic --render
+```
+
+这两个命令分别使用现有规格的 32×32 单帧照片和 16×16 的 16 帧弹跳球动画。输出 `result.png` 分别是 PNG 与 APNG。来源、署名、许可、哈希和转换参数见 [素材授权说明](data/development/ATTRIBUTION.md)。
+
 ## 本地照片与 GIF
 
 ```sh
@@ -49,7 +61,7 @@ python -m benchmark --source photo.jpg --target animation.gif --frames 8 --resol
   --algorithm stationary --output-dir results/local --render
 ```
 
-单帧任务可传入目标照片，或者使用目标 GIF 的第 0 帧。批量真实开发条目后续可以通过 `--assets-manifest local.json` 接入。键为 [manifest](benchmark/manifest.json) 中的实例 ID，值包含 `source`、`target`、`provenance`、`license`，路径相对于该文件。只分享具备分发授权的素材和派生结果。
+单帧任务可传入目标照片，或者使用目标 GIF 的第 0 帧。如需替换本地评测素材，可通过 `--assets-manifest local.json` 接入。键为 [manifest](benchmark/manifest.json) 中的实例 ID，值包含 `source`、`target`、`provenance`、`license`，路径相对于该文件。只分享具备分发授权的素材和派生结果。
 
 ## 看结果
 

@@ -606,9 +606,9 @@
     "quick": false,
     "resolution": 16,
     "frames": 1,
-    "source": null,
+    "source": "data/development/assets_manifest.json",
     "parameters": {},
-    "state": "awaiting-authorized-assets"
+    "state": "bundled"
   },
   {
     "id": "development-real-static-01",
@@ -617,9 +617,9 @@
     "quick": false,
     "resolution": 32,
     "frames": 1,
-    "source": null,
+    "source": "data/development/assets_manifest.json",
     "parameters": {},
-    "state": "awaiting-authorized-assets"
+    "state": "bundled"
   },
   {
     "id": "development-real-static-02",
@@ -628,9 +628,9 @@
     "quick": false,
     "resolution": 64,
     "frames": 1,
-    "source": null,
+    "source": "data/development/assets_manifest.json",
     "parameters": {},
-    "state": "awaiting-authorized-assets"
+    "state": "bundled"
   },
   {
     "id": "development-real-static-03",
@@ -639,9 +639,9 @@
     "quick": false,
     "resolution": 16,
     "frames": 1,
-    "source": null,
+    "source": "data/development/assets_manifest.json",
     "parameters": {},
-    "state": "awaiting-authorized-assets"
+    "state": "bundled"
   },
   {
     "id": "development-real-static-04",
@@ -650,9 +650,9 @@
     "quick": false,
     "resolution": 32,
     "frames": 1,
-    "source": null,
+    "source": "data/development/assets_manifest.json",
     "parameters": {},
-    "state": "awaiting-authorized-assets"
+    "state": "bundled"
   },
   {
     "id": "development-real-static-05",
@@ -661,9 +661,9 @@
     "quick": false,
     "resolution": 64,
     "frames": 1,
-    "source": null,
+    "source": "data/development/assets_manifest.json",
     "parameters": {},
-    "state": "awaiting-authorized-assets"
+    "state": "bundled"
   },
   {
     "id": "development-real-dynamic-00",
@@ -672,9 +672,9 @@
     "quick": false,
     "resolution": 16,
     "frames": 8,
-    "source": null,
+    "source": "data/development/assets_manifest.json",
     "parameters": {},
-    "state": "awaiting-authorized-assets"
+    "state": "bundled"
   },
   {
     "id": "development-real-dynamic-01",
@@ -683,9 +683,9 @@
     "quick": false,
     "resolution": 32,
     "frames": 8,
-    "source": null,
+    "source": "data/development/assets_manifest.json",
     "parameters": {},
-    "state": "awaiting-authorized-assets"
+    "state": "bundled"
   },
   {
     "id": "development-real-dynamic-02",
@@ -694,9 +694,9 @@
     "quick": false,
     "resolution": 64,
     "frames": 8,
-    "source": null,
+    "source": "data/development/assets_manifest.json",
     "parameters": {},
-    "state": "awaiting-authorized-assets"
+    "state": "bundled"
   },
   {
     "id": "development-real-dynamic-03",
@@ -705,9 +705,9 @@
     "quick": false,
     "resolution": 16,
     "frames": 16,
-    "source": null,
+    "source": "data/development/assets_manifest.json",
     "parameters": {},
-    "state": "awaiting-authorized-assets"
+    "state": "bundled"
   },
   {
     "id": "development-real-dynamic-04",
@@ -716,9 +716,9 @@
     "quick": false,
     "resolution": 32,
     "frames": 16,
-    "source": null,
+    "source": "data/development/assets_manifest.json",
     "parameters": {},
-    "state": "awaiting-authorized-assets"
+    "state": "bundled"
   },
   {
     "id": "development-real-dynamic-05",
@@ -727,8 +727,8 @@
     "quick": false,
     "resolution": 64,
     "frames": 16,
-    "source": null,
+    "source": "data/development/assets_manifest.json",
     "parameters": {},
-    "state": "awaiting-authorized-assets"
+    "state": "bundled"
   }
 ]
