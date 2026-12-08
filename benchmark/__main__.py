@@ -20,15 +20,15 @@ from benchmark.runner import MIB, environment, run_solver
 
 def write_outputs(directory, rows, summary):
     (directory / "metrics.json").write_text(json.dumps(rows[0] if len(rows) == 1 else rows,
-                                                        indent=2, ensure_ascii=False) + "\n")
+                                                        indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     keys = list(dict.fromkeys(key for row in rows for key in row))
-    with (directory / "metrics.csv").open("w", newline="") as handle:
+    with (directory / "metrics.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=keys)
         writer.writeheader()
         for row in rows:
             writer.writerow({key: json.dumps(value, ensure_ascii=False) if isinstance(value, dict)
                              else value for key, value in row.items()})
-    (directory / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
+    (directory / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 METRICS = (
@@ -220,9 +220,9 @@ def main():
         # Preserve completed records if a later case is interrupted.
         write_outputs(args.output_dir, rows, grouped_summary(rows))
     if single:
-        print(json.dumps(rows[0], ensure_ascii=False))
+        print(json.dumps(rows[0]))
         return int(rows[0]["status"] != "ok")
-    print(json.dumps(grouped_summary(rows)["overall"], ensure_ascii=False))
+    print(json.dumps(grouped_summary(rows)["overall"]))
     return 0
 
 

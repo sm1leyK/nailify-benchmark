@@ -122,11 +122,14 @@ class CandidateTests(unittest.TestCase):
                 self.assertEqual(record["status"], status)
                 self.assertTrue(record["failure_reason"])
                 self.assertIsNone(assignment)
-        record, _ = run_solver(source, targets, prefix + "child_memory", Config(), 5, 110 * MIB, 1)
+        baseline, _ = run_solver(source, targets, "stationary", Config(), 5, 512 * MIB, 1)
+        self.assertEqual(baseline["status"], "ok")
+        budget = baseline["peak_rss_bytes"] + 65 * MIB
+        record, _ = run_solver(source, targets, prefix + "child_memory", Config(), 5, budget, 1)
         self.assertEqual(record["status"], "memory_limit")
         self.assertGreater(record["observed_descendants"], 0)
         self.assertGreater(record["sampled_descendant_peak_rss_bytes"], 0)
-        self.assertGreater(record["sampled_tree_peak_rss_bytes"], 110 * MIB)
+        self.assertGreater(record["sampled_tree_peak_rss_bytes"], budget)
 
         record, assignment = run_solver(source, targets, prefix + "change_input", Config(), 2, 512 * MIB, 1)
         self.assertEqual(record["status"], "ok")
@@ -145,13 +148,13 @@ class CandidateTests(unittest.TestCase):
             run = subprocess.run(command + ["benchmark.tests.solver_fixtures:invalid",
                                            "--output-dir", str(bad)], capture_output=True, timeout=15)
             self.assertEqual(run.returncode, 1)
-            failure = json.loads((bad / "metrics.json").read_text())
+            failure = json.loads((bad / "metrics.json").read_text(encoding="utf-8"))
             self.assertEqual(failure["status"], "invalid_assignment")
             self.assertTrue(failure["failure_reason"])
             self.assertFalse(failure["pixel_conservation"])
             subprocess.run(command + ["solution:solve", "--output-dir", str(good),
                                      "--repeats", "3"], check=True, capture_output=True, timeout=15)
-            summary = json.loads((good / "summary.json").read_text())
+            summary = json.loads((good / "summary.json").read_text(encoding="utf-8"))
             self.assertEqual(summary["overall"]["completed_runs"], 3)
             self.assertEqual(summary["overall"]["completed_instances"], 1)
             self.assertEqual(summary["overall"]["metrics_on_success"]["rgb_mse"]["sample_stddev"], 0)

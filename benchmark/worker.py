@@ -2,11 +2,11 @@
 from importlib import import_module
 import json
 from pathlib import Path
-import resource
 import sys
-from time import perf_counter
+from time import perf_counter, sleep
 
 import numpy as np
+import psutil
 
 from benchmark import references
 from benchmark.evaluation import Config, InvalidAssignment, validated_assignments
@@ -35,13 +35,41 @@ def load_solver(name):
 def write_json(directory, name, data):
     path = directory / name
     temporary = path.with_suffix(".tmp")
-    temporary.write_text(json.dumps(data))
+    temporary.write_text(json.dumps(data), encoding="utf-8")
     temporary.replace(path)
+
+
+def system_peaks():
+    if sys.platform == "win32":
+        try:
+            working_set_peak = getattr(psutil.Process().memory_info(), "peak_wset", None)
+        except psutil.Error:
+            working_set_peak = None
+        return working_set_peak, None
+    try:
+        import resource
+    except ImportError:
+        return None, None
+    scale = 1 if sys.platform == "darwin" else 1024
+    return (resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * scale or None,
+            resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss * scale or None)
+
+
+def wait_for_parent(directory):
+    if sys.platform != "win32":
+        return
+    # Do not run user code until the parent has attempted Job Object assignment.
+    deadline = perf_counter() + 30
+    while not (directory / "ready").exists():
+        if perf_counter() > deadline:
+            raise TimeoutError("Parent did not release Windows worker")
+        sleep(0.02)
 
 
 def main(directory, algorithm, proximity, seed):
     record = {"status": "ok", "failure_reason": None, "solve_seconds": None}
     try:
+        wait_for_parent(directory)
         source = np.load(directory / "source.npy", allow_pickle=False)
         targets = np.load(directory / "targets.npy", allow_pickle=False)
         frames, height, width = targets.shape[:3]
@@ -62,9 +90,7 @@ def main(directory, algorithm, proximity, seed):
         record.update(status="invalid_assignment", failure_reason=str(error))
     except Exception as error:
         record.update(status="algorithm_error", failure_reason=f"{type(error).__name__}: {error}")
-    scale = 1 if sys.platform == "darwin" else 1024
-    record["worker_peak_rss_bytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * scale
-    record["reaped_child_peak_rss_bytes"] = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss * scale
+    record["worker_peak_rss_bytes"], record["reaped_child_peak_rss_bytes"] = system_peaks()
     write_json(directory, "report.json", record)
 
 

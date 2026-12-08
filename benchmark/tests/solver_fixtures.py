@@ -35,3 +35,41 @@ def child_memory(source, targets, config):
         child.terminate()
         child.wait()
     return change_input(source, targets, config)
+
+
+def _spawn_tree():
+    import os
+    from pathlib import Path
+    marker = Path(os.environ["NAILIFY_TEST_PID_PATH"])
+    # The marker is written by the child after it starts a grandchild.
+    subprocess.Popen([
+        sys.executable, "-c",
+        "import os,subprocess,sys,time; from pathlib import Path; "
+        "p=subprocess.Popen([sys.executable,'-c','import time; time.sleep(45)']); "
+        "path=Path(sys.argv[1]); tmp=path.with_suffix('.tmp'); "
+        "tmp.write_text(f'{os.getpid()} {p.pid}', encoding='utf-8'); tmp.replace(path); "
+        "time.sleep(45)",
+        str(marker),
+    ])
+    for _ in range(250):
+        if marker.exists():
+            sleep(0.15)
+            return
+        sleep(0.02)
+    raise RuntimeError("test process tree did not start")
+
+
+def leave_children(source, targets, config):
+    _spawn_tree()
+    return change_input(source, targets, config)
+
+
+def crash_with_children(source, targets, config):
+    import os
+    _spawn_tree()
+    os._exit(7)
+
+
+def timeout_with_children(source, targets, config):
+    _spawn_tree()
+    sleep(45)

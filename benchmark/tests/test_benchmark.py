@@ -76,11 +76,11 @@ class BenchmarkTests(unittest.TestCase):
                     check=True, capture_output=True, text=True, timeout=30,
                 )
                 directory = Path(tmp)
-                result = json.loads((directory / "metrics.json").read_text())
+                result = json.loads((directory / "metrics.json").read_text(encoding="utf-8"))
                 self.assertEqual(result["frames"], frames)
                 self.assertTrue(result["pixel_conservation"])
                 self.assertGreaterEqual(result["solve_seconds"], 0)
-                with (directory / "metrics.csv").open() as handle:
+                with (directory / "metrics.csv").open(encoding="utf-8", newline="") as handle:
                     self.assertEqual(int(next(csv.DictReader(handle))["frames"]), frames)
                 with Image.open(directory / "result.png") as image:
                     self.assertEqual(image.n_frames, frames)

@@ -13,7 +13,7 @@ BUDGET_SECONDS = {16: 2, 32: 5, 64: 20, 128: 60}
 
 
 def load_manifest():
-    return json.loads(Path(__file__).with_name("manifest.json").read_text())
+    return json.loads(Path(__file__).with_name("manifest.json").read_text(encoding="utf-8"))
 
 
 def select_suite(rows, suite):
@@ -95,7 +95,7 @@ def synthetic_case(row):
 def real_case(row, assets_manifest):
     if assets_manifest is None:
         raise FileNotFoundError("approved real assets not supplied")
-    files = json.loads(assets_manifest.read_text())
+    files = json.loads(assets_manifest.read_text(encoding="utf-8"))
     assets = files.get(row["id"])
     required = ("source", "target", "provenance", "license")
     if not assets or any(not assets.get(key) for key in required):

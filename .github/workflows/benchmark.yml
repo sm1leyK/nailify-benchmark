@@ -1,0 +1,66 @@
+name: Benchmark compatibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        python: ['3.12', '3.14']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install requirements
+        run: python -m pip install -r requirements.txt
+      - name: Benchmark regression tests
+        run: python -m unittest discover -s benchmark/tests -v
+      - name: Quick and bundled real data smoke tests
+        shell: python
+        run: |
+          import csv
+          import json
+          from pathlib import Path
+          import subprocess
+          import sys
+          from tempfile import TemporaryDirectory
+          import numpy as np
+          from PIL import Image
+
+          with TemporaryDirectory(prefix="Nailify 中文 smoke ") as tmp:
+              root = Path(tmp)
+              for name, frames, algorithm, options in (
+                  ("quick", None, "stationary", ["--suite", "quick"]),
+                  ("static", 1, "exact", ["--case", "development-real-static-01"]),
+                  ("dynamic", 8, "solution:solve", ["--case", "development-real-dynamic-01"]),
+              ):
+                  output = root / name
+                  subprocess.run([sys.executable, "-m", "benchmark", "--algorithm", algorithm,
+                                  "--assets-manifest", "data/development/assets_manifest.json",
+                                  "--output-dir", str(output), *options,
+                                  *([] if frames is None else ["--render"])], check=True)
+                  result = json.loads((output / "metrics.json").read_text(encoding="utf-8"))
+                  rows = result if isinstance(result, list) else [result]
+                  assert len(rows) == (6 if frames is None else 1)
+                  assert all(row["status"] == "ok" and row["pixel_conservation"] for row in rows)
+                  with (output / "metrics.csv").open(encoding="utf-8", newline="") as file:
+                      assert len(list(csv.DictReader(file))) == len(rows)
+                  if frames:
+                      assignments = np.load(output / "assignments.npy", allow_pickle=False)
+                      count = result["resolution"] ** 2
+                      assert assignments.shape == (frames, count)
+                      assert (np.sort(assignments, axis=1) == np.arange(count)).all()
+                      with Image.open(output / "result.png") as image:
+                          assert image.n_frames == frames

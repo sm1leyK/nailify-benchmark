@@ -6,26 +6,55 @@
 
 ## 安装和快速开始
 
-在 macOS 或 Linux 的命令行运行：
+### Windows PowerShell
+
+直接调用虚拟环境里的 Python，无需运行 PowerShell 激活脚本。
+
+```powershell
+git clone https://github.com/sm1leyK/nailify-benchmark.git
+cd nailify-benchmark
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m benchmark --suite quick --algorithm stationary --output-dir results/quick
+.\.venv\Scripts\python.exe -m benchmark --suite development --algorithm stationary --assets-manifest data/development/assets_manifest.json --output-dir results/development
+.\.venv\Scripts\python.exe -m unittest discover -s benchmark/tests -v
+```
+
+### Windows CMD
+
+```bat
+git clone https://github.com/sm1leyK/nailify-benchmark.git
+cd nailify-benchmark
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m benchmark --suite quick --algorithm stationary --output-dir results/quick
+.venv\Scripts\python.exe -m benchmark --suite development --algorithm stationary --assets-manifest data/development/assets_manifest.json --output-dir results/development
+.venv\Scripts\python.exe -m unittest discover -s benchmark/tests -v
+```
+
+### macOS / Linux
 
 ```sh
 git clone https://github.com/sm1leyK/nailify-benchmark.git
 cd nailify-benchmark
-git switch --detach v1.1-dev
 python3 -m venv .venv --prompt nailify
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-
 python -m benchmark --suite quick --algorithm stationary --output-dir results/quick
-python -m benchmark --suite development --algorithm stationary \
-  --assets-manifest data/development/assets_manifest.json --output-dir results/development
+python -m benchmark --suite development --algorithm stationary --assets-manifest data/development/assets_manifest.json --output-dir results/development
+python -m unittest discover -s benchmark/tests -v
 ```
 
-v1.1-dev 实测环境为 Apple M4、macOS 26.0.1 arm64、Python 3.14.0、NumPy 2.5.5、SciPy 1.18.1、Pillow 13.0.0、psutil 7.2.2。Linux 运行方式相同，本次实测平台为 macOS。
+安装较慢时，可在对应终端的安装命令末尾加上 `-i https://pypi.tuna.tsinghua.edu.cn/simple`，保留 TLS 校验。
+
+跨平台验证以 [Benchmark compatibility 工作流](https://github.com/sm1leyK/nailify-benchmark/actions/workflows/benchmark.yml) 对应提交的实际结果为准。矩阵为 Windows、Ubuntu、macOS，各用 Python 3.12 和 3.14。另在 Apple M4、macOS 26.0.1 arm64、Python 3.14.0 上本地运行回归及冒烟测试。
 
 Quick 的 6 项均为可运行的合成实例，属于 Development。Development 有 24 个合成实例和 12 个真实素材实例，其中静态、动态各 6 个。素材随仓库分发，运行带有 `--assets-manifest` 的开发命令即可使用。评测负责人须在正式评测前生成未公开的独立测试实例，因为之前的候选参数已出现在个人仓库的公开历史中。正式测试集和压力测试集由评测负责人另行管理。
 
 ## 跑参考算法或接入自己的算法
+
+以下示例的 `-m benchmark` 及其参数三个平台通用。PowerShell 将开头的 `python` 换为 `.\.venv\Scripts\python.exe`，CMD 换为 `.venv\Scripts\python.exe`，macOS/Linux 用已激活环境中的 `python`。Windows 复制多行示例时可合成一行并去掉行尾的 `\`。
+
 
 ```sh
 python -m benchmark --case development-shuffle-01 --algorithm exact --output-dir results/exact --render
@@ -69,9 +98,9 @@ python -m benchmark --source photo.jpg --target animation.gif --frames 8 --resol
 - SSIM 越高越相似，GMSD 和 RGB MSE 越低通常表示图像越接近。首帧位移、帧间位移、二阶位移、局部运动差异反映不同类型的运动开销和不连续程度，位移以像素为单位并提供归一化结果。静止图也可能获得很好的运动指标，请与图像质量一起解读。
 - EPE 越小表示越接近合成参考轨迹。同色像素可能有多个视觉上等价的身份分配。像素守恒是硬约束。求解时间、峰值 RSS 和失败原因单独报告。Obamify objective 仅供参考，无综合加权总分。
 
-## 候选预算与限制
+## 候选预算与跨平台限制
 
-16、32、64、128 边长的单帧预算分别为 2、5、20、60 秒，动态预算乘以帧数。常规候选上限 512 MiB，评测端压力测试候选上限 1 GiB。子进程独立评测并监控后代 RSS。RSS 采样可能漏掉瞬时峰值，线程数是对数值库的设置请求。两者都不是系统级强制隔离。正式预算待确认。
+16、32、64、128 边长的单帧预算分别为 2、5、20、60 秒，动态预算乘以帧数。常规候选上限 512 MiB，评测端压力测试候选上限 1 GiB。子进程独立评测并监控后代 RSS。RSS 采样可能漏掉瞬时峰值，线程数是对数值库的设置请求。两者都不是系统级强制隔离。跨平台支持用于组员开发调试。正式评测使用统一硬件、操作系统、Python、依赖、线程数和预算，不能直接横向比较不同个人电脑的时间或峰值 RSS。正式预算待确认。
 
 详细公式、预处理、资源口径与失败定义见 [SPEC.md](SPEC.md)。Obamify-style 改编自 [Obamify 固定版本](https://github.com/Spu7Nix/obamify/tree/a47c288397362a4da2d67d78c4097bdcf9bc90fc)，保留 [MIT 声明](algorithms/baselines/OBAMIFY_LICENSE.txt)。
 
